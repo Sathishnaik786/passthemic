@@ -1,0 +1,10 @@
+[build]
+  base = "apps/admin"
+  command = "pnpm --filter @passthemic/admin... build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

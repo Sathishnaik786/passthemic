@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DemoAuthProvider } from '@/providers/demo-auth-provider';
 import { I18nProvider } from '@/providers/i18n-provider';
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: 'PASS THE MIC — Beyond The Headlines',
   description:
     'Your Voice. Your Story. Your Platform. Bilingual digital journalism, conversations, podcasts, and community stories from Hyderabad, Telangana, and Andhra Pradesh.',
+  manifest: '/manifest.webmanifest',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -36,8 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <I18nProvider>
           <DemoAuthProvider>
             <Navbar />
-            <main>{children}</main>
+            <main className="pb-16 md:pb-0">{children}</main>
             <Footer />
+            <MobileBottomNav />
           </DemoAuthProvider>
         </I18nProvider>
       </body>

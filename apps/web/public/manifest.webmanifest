@@ -1,0 +1,21 @@
+{
+  "name": "PASS THE MIC",
+  "short_name": "PASS THE MIC",
+  "description": "Your Voice. Your Story. Your Platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#281039",
+  "theme_color": "#281039",
+  "icons": [
+    {
+      "src": "/brand-kit/07_Favicon_Social/app_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand-kit/07_Favicon_Social/app_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
