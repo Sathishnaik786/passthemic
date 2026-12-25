@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { fetchContentList } from '@/lib/api';
+import { MobileExploreView } from '@/components/MobileExploreView';
 
 export default async function SearchPage({
   searchParams,
@@ -10,8 +11,10 @@ export default async function SearchPage({
   const results = q ? await fetchContentList({ q, limit: 20 }) : [];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <h1 className="font-editorial text-3xl font-bold text-brand-purple">Search</h1>
+    <>
+      <MobileExploreView initialQuery={q} />
+      <div className="mx-auto hidden max-w-4xl px-4 py-12 sm:px-6 md:block">
+        <h1 className="font-editorial text-3xl font-bold text-brand-purple">Search</h1>
       <form className="mt-6 flex gap-3" action="/search" method="GET">
         <input
           type="search"
@@ -47,6 +50,7 @@ export default async function SearchPage({
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

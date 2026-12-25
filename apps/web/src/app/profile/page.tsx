@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Bookmark, Edit3, FileText, MapPin, MessageSquare, Settings, Trash2 } from 'lucide-react';
 import { MOCK_ARTICLES, type MockArticle } from '@passthemic/mock-data';
 import { useDemoAuth } from '@/providers/demo-auth-provider';
+import { MobileProfileView } from '@/components/MobileProfileView';
 
 interface UserPost {
   id: string;
@@ -35,16 +36,19 @@ export default function ProfilePage() {
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="mx-auto max-w-md px-4 py-16 text-center">
-        <h1 className="font-editorial text-2xl font-bold text-brand-purple">Reader Profile</h1>
-        <p className="mt-2 text-sm text-brand-purple/75">Sign in to view your profile.</p>
-        <Link
-          href="/login"
-          className="mt-6 inline-block rounded-full bg-brand-magenta px-6 py-2.5 text-sm font-semibold text-brand-white"
-        >
-          Sign In
-        </Link>
-      </div>
+      <>
+        <MobileProfileView />
+        <div className="mx-auto hidden max-w-md px-4 py-16 text-center md:block">
+          <h1 className="font-editorial text-2xl font-bold text-brand-purple">Reader Profile</h1>
+          <p className="mt-2 text-sm text-brand-purple/75">Sign in to view your profile.</p>
+          <Link
+            href="/login"
+            className="mt-6 inline-block rounded-full bg-brand-magenta px-6 py-2.5 text-sm font-semibold text-brand-white"
+          >
+            Sign In
+          </Link>
+        </div>
+      </>
     );
   }
 
