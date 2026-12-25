@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { useDemoAdmin } from '@/lib/demo-store';
+import { DEMO_PASSWORD } from '@/lib/rbac';
 
 const DEMO_ROLES = [
   {
@@ -51,13 +52,16 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [selectedRole, setSelectedRole] = useState('SUPER_ADMIN');
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setSubmitting(true);
     const res = loginWithCredentials(email, password);
     if (!res.ok) {
+      setSubmitting(false);
       setError(res.error ?? 'Invalid email or password. Please check your credentials.');
       return;
     }
@@ -96,7 +100,14 @@ export default function AdminLoginPage() {
               type="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setEmail(val);
+                const matched = DEMO_ROLES.find(
+                  (r) => r.email.toLowerCase() === val.trim().toLowerCase()
+                );
+                setSelectedRole(matched ? matched.key : '');
+              }}
               placeholder="admin@passthemic.in"
               className="mt-1.5 w-full rounded-xl border border-[#E7E3DC] px-3.5 py-2.5 text-sm text-[#281039] focus:border-[#F00F68] focus:outline-none"
             />
@@ -126,9 +137,10 @@ export default function AdminLoginPage() {
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-[#F00F68] py-2.5 text-sm font-bold text-white transition hover:opacity-95"
+            disabled={submitting}
+            className="w-full rounded-xl bg-[#F00F68] py-2.5 text-sm font-bold text-white transition hover:opacity-95 disabled:opacity-60"
           >
-            Sign In to Demo
+            {submitting ? 'Signing in...' : 'Sign In to Demo'}
           </button>
         </form>
 
@@ -147,6 +159,7 @@ export default function AdminLoginPage() {
                   onClick={() => {
                     setSelectedRole(r.key);
                     setEmail(r.email);
+                    setPassword(DEMO_PASSWORD);
                     setError(null);
                   }}
                   className={`rounded-xl border p-3 text-left transition ${
