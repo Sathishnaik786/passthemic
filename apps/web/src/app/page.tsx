@@ -3,6 +3,7 @@ import { Mic, Play, Newspaper } from 'lucide-react';
 import { fetchContentList } from '@/lib/api';
 import { ContentCard } from '@/components/ContentCard';
 import { HeroCarousel } from '@/components/HeroCarousel';
+import { MobileHomeFeed } from '@/components/MobileHomeFeed';
 
 export default async function HomePage() {
   const [latestStories, conversations] = await Promise.all([
@@ -11,8 +12,10 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <HeroCarousel />
+    <>
+      <MobileHomeFeed />
+      <div className="mx-auto hidden max-w-7xl px-4 py-10 sm:px-6 md:block lg:px-8">
+        <HeroCarousel />
 
       {/* Top Stories Grid */}
       <section className="mt-12">
@@ -85,6 +88,7 @@ export default async function HomePage() {
           </p>
         </Link>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
