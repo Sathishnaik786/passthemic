@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ptm-purple: #281039;
+  --ptm-magenta: #F00F68;
+  --ptm-ivory: #F8F6F3;
+  --ptm-white: #FFFFFF;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-noto-telugu: 'Noto Sans Telugu', sans-serif;
+}
+
+body {
+  background-color: var(--ptm-ivory);
+  color: #181020;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.font-editorial {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.lang-te {
+  font-family: var(--font-noto-telugu), var(--font-inter), sans-serif;
+}

@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "PASS THE MIC",
+    "slug": "passthemic",
+    "version": "0.1.0",
+    "scheme": "passthemic",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#281039"
+    },
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.passthemic.app"
+    },
+    "android": {
+      "package": "in.passthemic.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#281039"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icons/icon_tile_48px.png"
+    },
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}
